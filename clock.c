@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <conio.h>
 #include <time.h>    // for time()
+#include <unistd.h>
 
 void fill_time(char*, int);
 int input_format();
@@ -9,10 +10,13 @@ void fill_date(char*);
 int main() {
     char time[50], date[100];
     int format = input_format();
-    fill_time(time, format);
-    fill_date(date);
-    printf("Current Time: %s\n", time);
-    printf("Date : %s", date);
+    while(1){
+        fill_time(time, format);
+        fill_date(date);
+        printf("Current Time: %s\n", time);
+        printf("Date : %s\n\n", date);
+        sleep(1);
+    }
     return 0;
 }
 
@@ -45,3 +49,4 @@ void fill_date(char* buffer){
     current_time = localtime(&raw_time);
     strftime(buffer, 50, "%A %B %d %Y", current_time);
 }
+
