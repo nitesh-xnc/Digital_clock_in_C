@@ -1,11 +1,13 @@
 #include <stdio.h>
 #include <conio.h>
+#include <stdlib.h>
 #include <time.h>    // for time()
 #include <unistd.h>
 
 void fill_time(char*, int);
 int input_format();
 void fill_date(char*);
+void clear_screen();
 
 int main() {
     char time[50], date[100];
@@ -13,11 +15,20 @@ int main() {
     while(1){
         fill_time(time, format);
         fill_date(date);
+        clear_screen();
         printf("Current Time: %s\n", time);
-        printf("Date : %s\n\n", date);
+        printf("Date : %s\n", date);
         sleep(1);
     }
     return 0;
+}
+
+void clear_screen(){
+    #ifdef _WIN32 
+        system("cls");
+    #else 
+        system("clear");
+    #endif
 }
 
 int input_format(){
